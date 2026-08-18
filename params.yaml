@@ -1,0 +1,13 @@
+train:
+  lr: 1e-4 
+  epochs: 50
+  weight_decay: 1e-4
+  early_stopping_patience_limit: 10
+  checkpointing_dir: checkpointing
+  best_model_name: DefectDetector.pt
+  final_epoch_checkpoint_name: last_epoch_checkpoint.pt 
+  
+inference: 
+  checkpointing_dir: checkpointing
+  best_model_name: DefectDetector.pt
+  device : cuda

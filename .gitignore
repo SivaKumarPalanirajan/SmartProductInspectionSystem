@@ -1,0 +1,7 @@
+.env 
+mlflow.db 
+checkpointing/
+Data/
+mlruns
+src/notebooks/
+logs/

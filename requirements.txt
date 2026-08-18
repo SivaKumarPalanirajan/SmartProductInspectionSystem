@@ -1,0 +1,15 @@
+torch
+torchvision
+streamlit
+langchain-openai
+langgraph
+Pillow
+opencv-python
+numpy
+pymongo
+python-dotenv
+langchain-core
+mlflow
+accelerate
+PyYAML
+python-box
