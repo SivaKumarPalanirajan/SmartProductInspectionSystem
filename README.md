@@ -73,9 +73,9 @@ script restructures it for supervised training by generating per-image
 JSON files with fields such as `FilePath`, `IsDefective`, 
 `MaskPath`, `ItemName`, and `DefectName`.
 
-#### 2. Begin training
+#### 2. Begin training with multiple GPUs
 ```bash 
-python -m src.pipelines.TrainingPipeline
+accelerate launch -m src.pipelines.TrainingPipeline
 ```
 
 ### Application usage 
