@@ -7,6 +7,17 @@ from datetime import datetime
 
 load_dotenv()
 
+@tool 
+def GetCurrentDate():
+    """
+    Get Current date
+    Args:
+        None
+    Returns:
+        date
+    """
+    return datetime.now().date()
+
 @tool
 def QueryProductDatabase(date: Optional[str] = None,
                                DateLess: bool | None = False,

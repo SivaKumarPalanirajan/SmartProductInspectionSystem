@@ -4,11 +4,13 @@ from langgraph.prebuilt import ToolNode
 from langgraph.checkpoint.memory import InMemorySaver
 from src.agents.state import State 
 from src.agents.nodes import model_node,tools_condition,tools
+from langgraph.checkpoint.mysql.pymysql import PyMySQLSaver
 
 class Agent:
-    def __init__(self):
-        self.checkpointer = InMemorySaver()
-       
+    def __init__(self,conn):
+        self.checkpointer = PyMySQLSaver(conn)
+        self.checkpointer.setup()
+        
     def build_graph(self):   
         builder = StateGraph(State)
         builder.add_edge(START,'llm')

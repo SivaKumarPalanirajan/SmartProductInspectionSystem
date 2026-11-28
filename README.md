@@ -30,6 +30,7 @@ These details are designed such that they can be consumed downstream by the Agen
 **Tools available to the agent**:
 - DuckDuckGoSearchRun
 - QueryProductDatabase
+- GetCurrentDate
 
 ## Tech Stack 
 
@@ -41,6 +42,7 @@ These details are designed such that they can be consumed downstream by the Agen
 |DB|MongoDB|
 |Experiment Tracking| MLflow|
 |UI|Streamlit|
+|Checkpointer/Memory|MySQL|
 
 ## Setup and Usage
 ### Prerequisites

@@ -1,10 +1,42 @@
 import streamlit as st 
 from src.agents.graph import Agent
 from langchain_core.messages import AIMessage,ToolMessage
+from sqlalchemy import create_engine
+from sqlalchemy.engine import URL 
+ 
+from dotenv import load_dotenv 
+import os 
+
+load_dotenv()
+
 
 @st.cache_resource
-def get_agent():
-    agent_obj = Agent()
+def get_engine():
+    db_url = URL.create(drivername='mysql+pymysql',
+               username=os.environ['user'],
+               password=os.environ['pw'],
+               host=os.environ['host'],
+               port=os.environ['port'],
+               database=os.environ['db_name'])
+    
+    engine = create_engine(
+        url = db_url, 
+        pool_size=4,
+        pool_timeout=40,
+        max_overflow=10,
+        pool_recycle=1800,
+        pool_pre_ping=True,
+            connect_args={"autocommit": True}
+    )
+
+    return engine
+
+engine = get_engine()
+conn = engine.raw_connection()
+
+@st.cache_resource()
+def get_agent(_conn):
+    agent_obj = Agent(_conn)
     config = {'configurable':{'thread_id':1}}
     agent = agent_obj.build_graph()
     return config , agent 
@@ -26,7 +58,7 @@ if prompt:=st.chat_input("What's your query?"):
     with st.chat_message('user'):
         st.markdown(prompt)
 
-    config, agent = get_agent()
+    config, agent = get_agent(conn)
 
     with st.chat_message('assistant'):
         for event in agent.stream({'messages':[{'role':'user','content':prompt}]},config=config,stream_mode='updates'):

@@ -5,3 +5,4 @@ Data/
 mlruns
 src/notebooks/
 logs/
+.vscode
