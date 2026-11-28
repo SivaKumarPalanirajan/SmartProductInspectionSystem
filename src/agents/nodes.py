@@ -21,7 +21,7 @@ ddg_search = DuckDuckGoSearchRun()
 tools = [QueryProductDatabase,GetCurrentDate,ddg_search]
 
 llm = model.bind_tools(tools)
-SYSTEM_PROMPT = """You are an expert at Quality assurance and Product inspection. You have access to a MongoDB collection which contains records regarding various manufactured products. You have also have a tool to identify current date."""
+SYSTEM_PROMPT = """You are an expert at Quality assurance and Product inspection. You have access to a MongoDB collection which contains records regarding various manufactured products."""
 def model_node(state):
     return {"messages":[llm.invoke([SystemMessage(SYSTEM_PROMPT)]+state['messages'])]} 
 
